@@ -1,0 +1,151 @@
+/* Reset + Theme Vars */
+:root{
+  --bg: #cd67df;
+  --bg-soft: #871a9b;
+  --card: #871a9b;
+  --card-2: #871a9b;
+  --text: #e5e7eb;
+  --muted: #9ca3af;  --primary: #ca3bf6;
+  --primary-2: #e525eb;
+  --ring: rgba(191, 75, 241, 0.45);
+  --border: rgba(75, 6, 111, 0.15);
+  --shadow: 0 10px 30px rgba(2, 8, 23, 0.6);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(75, 6, 111, 0.15), transparent 50%),
+    radial-gradient(1000px 500px at 90% -20%, rgba(75, 6, 111, 0.15), transparent 50%),
+    var(--bg);
+  line-height: 1.55;
+}
+
+/* Layout */
+.app-wrapper { 
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+.app-card {
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+.app-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+/* Form */
+.note-form {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.form-title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.input {
+  width: 100%;
+  background: rgba(17,24,39,.6);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: .8rem .9rem;
+  margin-bottom: .75rem;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+  background: rgba(17,24,39,.85);
+}
+.input::placeholder { color: #6b7280; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-weight: 600;
+  padding: .75rem;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(37,99,235,.35);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37,99,235,.45);
+  filter: brightness(1.05);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* Notes */
+.note-card {
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(17,24,39,.75), rgba(17,24,39,.55));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.note-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59,130,246,.35);
+  box-shadow: 0 14px 40px rgba(2,8,23,.7);
+}
+.note-title { font-weight: 600; font-size: 1.125rem; color: var(--primary); }
+.note-content { margin-top: .25rem; }
+.note-date { font-size: .85rem; color: var(--muted); display: block; margin-top: .5rem; }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.page-btn {
+  padding: .5rem 1rem;
+  background: rgba(17,24,39,.6);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  transition: border-color .18s, background .18s, transform .12s;
+}
+.page-btn:hover {
+  border-color: rgba(59,130,246,.35);
+  background: rgba(17,24,39,.8);
+  transform: translateY(-1px);
+}
+.page-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+.pagination-label {
+  color: var(--muted);
+  padding: .4rem .75rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
